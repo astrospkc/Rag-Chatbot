@@ -9,6 +9,7 @@ from internal.handlers import docs_handler
 from internal.core import db
 from internal.core.metrics import REQUEST_COUNT, CACHE_HITS, CACHE_MISSES, CACHE_LATENCY, VECTOR_SEARCH_LATENCY, LLM_LATENCY
 from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
+from internal.middleware.ratelimit import token_bucket_check
 
 from contextlib import asynccontextmanager
 
@@ -31,6 +32,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="RAG Chatbot API", lifespan=lifespan)
+app.middleware("http")(token_bucket_check) 
 
 # CORS middleware configuration
 app.add_middleware(
