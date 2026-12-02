@@ -45,7 +45,7 @@ async def upload_document(
     # 2. Upload file content to S3 presigned URL
     files = {'file': (file.filename, file_content)}
     http_response = requests.post(response['url'], data=response['fields'], files=files)
-
+    
     print(f'File upload HTTP status code: {http_response.status_code}')
 
     # 3. Store doc in DB if S3 upload succeeded (HTTP 204)
